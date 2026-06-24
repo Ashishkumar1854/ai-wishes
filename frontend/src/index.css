@@ -1,0 +1,280 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Inter:wght@400;500;600;700;800;900&family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Design Tokens ─────────────────────────────────────────── */
+:root {
+  --bg-deep:       #070b12;
+  --bg-night:      #0d1220;
+  --bg-dusk:       #1a1f2e;
+  --bg-warm:       #f5ede0;
+
+  --gold:          #c9a84c;
+  --gold-light:    #e8cc7a;
+  --rose:          #c9546a;
+  --rose-light:    #e07d8e;
+  --forest:        #2d5a3d;
+  --forest-light:  #3d7a55;
+  --cream:         #f5ede0;
+  --cream-2:       #ede0cf;
+
+  --text-light:    #f0e6d3;
+  --text-muted:    #9a8f82;
+
+  color: var(--bg-deep);
+  background: var(--bg-deep);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Reset ─────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  background: var(--bg-deep);
+}
+
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+
+::selection { color: #fff8f0; background: var(--rose); }
+
+/* ─── Typography ─────────────────────────────────────────────── */
+.font-serif  { font-family: "Cormorant Garamond", Georgia, serif; }
+.font-body   { font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+
+/* ─── Glass Surfaces ─────────────────────────────────────────── */
+.glass-dark {
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(13,18,32,0.72);
+  box-shadow: 0 24px 70px rgba(0,0,0,0.38);
+  backdrop-filter: blur(20px);
+}
+.glass-warm {
+  border: 1px solid rgba(255,255,255,0.5);
+  background: rgba(245,237,224,0.45);
+  box-shadow: 0 16px 50px rgba(0,0,0,0.14);
+  backdrop-filter: blur(22px);
+}
+.glass-surface {
+  border: 1px solid rgba(255,255,255,0.48);
+  background: rgba(255,255,255,0.42);
+  box-shadow: 0 24px 70px rgba(16,24,32,0.16);
+  backdrop-filter: blur(22px);
+}
+
+/* ─── Form Fields ────────────────────────────────────────────── */
+.field {
+  width: 100%;
+  border-radius: 0.875rem;
+  border: 1px solid rgba(20,32,31,0.14);
+  background: rgba(255,255,255,0.68);
+  padding: 0.875rem 1rem;
+  color: #14201f;
+  outline: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+.field:focus {
+  border-color: rgba(201,84,106,0.7);
+  background: rgba(255,255,255,0.9);
+  box-shadow: 0 0 0 4px rgba(201,84,106,0.12);
+}
+
+/* ─── Gradient Backgrounds ───────────────────────────────────── */
+.bg-cinematic {
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 0%,   rgba(201,84,106,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 85% 10%,  rgba(201,168,76,0.14) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 60% at 50% 100%, rgba(45,90,61,0.22)   0%, transparent 65%),
+    linear-gradient(160deg, #070b12 0%, #0d1220 40%, #0f1a10 100%);
+}
+.bg-hero-warm {
+  background:
+    radial-gradient(ellipse 70% 55% at 15% 5%,  rgba(201,168,76,0.12)  0%, transparent 55%),
+    radial-gradient(ellipse 55% 45% at 90% 15%, rgba(201,84,106,0.15)  0%, transparent 50%),
+    radial-gradient(ellipse 45% 55% at 50% 95%, rgba(45,90,61,0.18)    0%, transparent 60%),
+    linear-gradient(175deg, #07090e 0%, #0e1220 45%, #0c1509 100%);
+}
+.bg-warm-cream {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(252,198,87,0.22), transparent 28%),
+    radial-gradient(circle at 82% 12%, rgba(45,90,61,0.16),   transparent 28%),
+    linear-gradient(140deg, #f7f1e8 0%, #fae3dc 45%, #e8f0e7 100%);
+}
+
+/* ─── Floating Petal Animation ───────────────────────────────── */
+@keyframes petalFall {
+  0%   { transform: translateY(-60px) translateX(0px) rotate(0deg);   opacity: 0;   }
+  10%  { opacity: 0.85; }
+  50%  { transform: translateY(45vh) translateX(30px) rotate(160deg); opacity: 0.7; }
+  90%  { opacity: 0.4; }
+  100% { transform: translateY(105vh) translateX(-20px) rotate(340deg); opacity: 0; }
+}
+@keyframes petalDrift {
+  0%   { transform: translateY(-40px) translateX(0) rotate(0deg);   opacity: 0;   }
+  8%   { opacity: 0.9; }
+  45%  { transform: translateY(40vh) translateX(-35px) rotate(200deg); opacity: 0.65; }
+  95%  { opacity: 0.3; }
+  100% { transform: translateY(108vh) translateX(15px) rotate(380deg); opacity: 0; }
+}
+
+.petal {
+  position: absolute;
+  width: 12px;
+  height: 18px;
+  border-radius: 50% 0 50% 0;
+  animation: petalFall linear infinite;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.petal-alt { animation-name: petalDrift; }
+
+/* ─── Firefly Animation ──────────────────────────────────────── */
+@keyframes fireflyFloat {
+  0%, 100% { transform: translate(0, 0) scale(1);     opacity: 0.2; }
+  25%       { transform: translate(18px, -22px) scale(1.3); opacity: 0.9; }
+  50%       { transform: translate(-12px, -38px) scale(0.9); opacity: 0.6; }
+  75%       { transform: translate(24px, -18px) scale(1.1); opacity: 0.8; }
+}
+.firefly {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--gold-light);
+  box-shadow: 0 0 6px 2px rgba(232,204,122,0.7);
+  animation: fireflyFloat ease-in-out infinite;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* ─── Shimmer / Glow ─────────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+.shimmer-text {
+  background: linear-gradient(90deg, var(--gold) 0%, #fff8e0 45%, var(--gold) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+}
+
+/* ─── Ink Reveal (shayari) ───────────────────────────────────── */
+@keyframes inkReveal {
+  from { clip-path: inset(0 100% 0 0); opacity: 0; }
+  to   { clip-path: inset(0 0% 0 0);   opacity: 1; }
+}
+.ink-reveal { animation: inkReveal 1.6s cubic-bezier(0.22,1,0.36,1) both; }
+
+/* ─── Float Up ───────────────────────────────────────────────── */
+@keyframes floatUp {
+  0%, 100% { transform: translateY(0);   }
+  50%       { transform: translateY(-14px); }
+}
+.float-anim { animation: floatUp 5s ease-in-out infinite; }
+
+/* ─── Pulse Glow ─────────────────────────────────────────────── */
+@keyframes pulseGlowOpacity {
+  0%, 100% { opacity: 0.45; }
+  50%      { opacity: 0.95; }
+}
+.pulse-glow {
+  position: relative;
+  z-index: 1;
+}
+.pulse-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 32px 6px rgba(201, 84, 106, 0.48);
+  animation: pulseGlowOpacity 2.8s ease-in-out infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ─── Scroll reveal helper ───────────────────────────────────── */
+.reveal-up   { opacity: 0; transform: translateY(40px); }
+.revealed    { opacity: 1; transform: translateY(0); transition: opacity 0.7s ease, transform 0.7s ease; }
+
+/* ─── Gold border gradient ───────────────────────────────────── */
+.border-gold-gradient {
+  border: 1.5px solid transparent;
+  background-clip: padding-box;
+  position: relative;
+}
+.border-gold-gradient::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, var(--gold), var(--rose), var(--forest-light));
+  z-index: -1;
+}
+
+/* ─── Card 3D hover ──────────────────────────────────────────── */
+.card-3d {
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  transform-style: preserve-3d;
+}
+.card-3d:hover {
+  transform: perspective(900px) rotateX(-4deg) rotateY(4deg) translateY(-6px);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.45), 0 0 0 1px rgba(201,168,76,0.2);
+}
+
+/* ─── Noise texture overlay ──────────────────────────────────── */
+.noise-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── Section Divider ────────────────────────────────────────── */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201,168,76,0.3), rgba(201,84,106,0.2), transparent);
+  margin: 0 auto;
+  max-width: 600px;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.3); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(201,168,76,0.6); }
+
+/* ─── Utility shadows / glows ────────────────────────────────── */
+.shadow-gold   { box-shadow: 0 8px 32px rgba(201,168,76,0.35); }
+.shadow-rose   { box-shadow: 0 8px 32px rgba(201,84,106,0.35); }
+.shadow-glass  { box-shadow: 0 8px 32px rgba(0,0,0,0.28); }
+.glow-text-gold { text-shadow: 0 0 30px rgba(232,204,122,0.55); }
+
+/* ─── 3D Card Flip Utilities ─────────────────────────────────── */
+.perspective-1000 {
+  perspective: 1000px;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
